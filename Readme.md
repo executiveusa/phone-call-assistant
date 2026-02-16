@@ -1,3 +1,22 @@
+<div align="center">
+
+# 📞 SYNTHIA Caller — Team Voice Agent
+
+### `CLR-010` · Outbound AI Phone Calls for The Pauli Effect
+
+[![Built by The Pauli Effect](https://img.shields.io/badge/Built%20by-The%20Pauli%20Effect-blueviolet?style=for-the-badge)](https://github.com/executiveusa)
+[![Agent Fleet](https://img.shields.io/badge/Agent%20Fleet-v1.0-ff6b6b?style=for-the-badge)](https://github.com/executiveusa/dashboard-agent-swarm/blob/main/AGENTS.md)
+[![Deploy to Vercel](https://img.shields.io/badge/Deploy-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/new/clone?repository-url=https://github.com/executiveusa/phone-call-assistant)
+[![Deploy to Cloudflare](https://img.shields.io/badge/Deploy-Cloudflare-f38020?style=for-the-badge&logo=cloudflare)](https://deploy.workers.cloudflare.com/?url=https://github.com/executiveusa/phone-call-assistant)
+[![Run on Docker](https://img.shields.io/badge/Run%20on-Docker-2496ED?style=for-the-badge&logo=docker)](https://github.com/executiveusa/phone-call-assistant#docker)
+
+</div>
+
+---
+
+> **Part of the 17-agent Pauli Effect fleet** · FastAPI + Twilio + OpenAI Realtime API  
+> Team's dedicated AI caller — outbound calls, scheduled wake-ups, real-time voice conversations
+
 #  Speech Assistant with Twilio Voice and the OpenAI Realtime API (Python)
 
 This application demonstrates how to use Python, [Twilio Voice](https://www.twilio.com/docs/voice) and [Media Streams](https://www.twilio.com/docs/voice/media-streams), and [OpenAI's Realtime API](https://platform.openai.com/docs/) to make a phone call to speak with an AI Assistant. 
@@ -94,3 +113,30 @@ To have the AI voice assistant talk before the user, uncomment the line `# await
 When the user speaks and OpenAI sends `input_audio_buffer.speech_started`, the code will clear the Twilio Media Streams buffer and send OpenAI `conversation.item.truncate`.
 
 Depending on your application's needs, you may want to use the [`input_audio_buffer.speech_stopped`](https://platform.openai.com/docs/api-reference/realtime-server-events/input-audio-buffer-speech-stopped) event, instead, os a combination of the two.
+
+## Docker
+
+```bash
+# Build and run with Docker
+docker build -t pauli/synthia-caller .
+docker run --env-file .env -p 5050:5050 pauli/synthia-caller
+
+# Or use docker-compose
+docker-compose up -d
+```
+
+## Make an Outbound Call
+
+```bash
+# Call any number via the API
+curl "http://localhost:5050/outcoming-call?phone_number=+13234842914"
+```
+
+## Team Agent (SYNTHIA)
+
+This app serves as **SYNTHIA** (SYN-005), the Pauli Effect fleet's dedicated voice agent. She introduces herself as "Synthia from The Pauli Effect team" and can:
+- Schedule and confirm meetings
+- Deliver project status updates
+- Follow up on action items
+- Take messages and relay information
+- Handle daily scheduled wake-up calls

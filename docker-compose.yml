@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  synthia-caller:
+    build: .
+    container_name: synthia-caller
+    restart: unless-stopped
+    ports:
+      - "5050:5050"
+    env_file:
+      - .env
+    environment:
+      - PORT=5050
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5050/')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    labels:
+      - "coolify.managed=true"
+      - "com.pauli-effect.agent=synthia-caller"
+      - "com.pauli-effect.codename=CLR-010"
